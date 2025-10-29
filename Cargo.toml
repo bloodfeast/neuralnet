@@ -1,0 +1,30 @@
+[package]
+name = "neuralnet"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT OR Apache-2.0"
+description = "High-performance neural network library in pure Rust"
+keywords = ["neural-network", "machine-learning", "deep-learning", "rust"]
+categories = ["algorithms", "science"]
+
+[lib]
+name = "neuralnet"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+bincode = { workspace = true, optional = true }
+
+[features]
+default = []
+serialization = ["serde", "serde_json", "bincode"]
+
+[dev-dependencies]
+criterion = "0.5"
+
+# Benchmarks can be added later
+# [[bench]]
+# name = "tensor_benchmarks"
+# harness = false
